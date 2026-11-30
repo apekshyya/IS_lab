@@ -1,0 +1,183 @@
+:root {
+  color-scheme: light;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #222;
+  background: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+nav {
+  margin-bottom: 24px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 1.5em 0 0.5em;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+a {
+  color: #0645ad;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+ul,
+ol {
+  padding-left: 1.5em;
+}
+
+li {
+  margin: 0.35em 0;
+}
+
+pre,
+code {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 16px;
+  background: #222;
+  color: #fff;
+}
+
+input,
+textarea,
+button,
+select {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+textarea {
+  width: 100%;
+  min-height: 8em;
+  resize: vertical;
+}
+
+form {
+  max-width: 100%;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 16px 0;
+  padding: 12px;
+}
+
+fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 12px 4px 0;
+}
+
+.bit-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bit-controls legend,
+.bit-controls label {
+  margin: 0;
+}
+
+.bit-controls label {
+  display: flex;
+  justify-content: center;
+  padding: 8px 4px;
+  border: 1px solid #bbb;
+}
+
+button {
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  main {
+    padding: 24px 16px 48px;
+  }
+
+  h1 {
+    font-size: 1.65rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  pre {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  fieldset {
+    padding: 10px;
+  }
+
+  fieldset label {
+    min-height: 44px;
+  }
+
+  button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .bit-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  main {
+    padding-inline: 12px;
+  }
+}

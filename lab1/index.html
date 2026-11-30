@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 1 - Caesar Cipher Using Bitwise Operations</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Breadcrumb">
+      <a href="../">Back to lab works</a>
+    </nav>
+
+    <h1>Lab 1: Caesar Cipher Using Bitwise Operations</h1>
+
+    <section>
+      <h2>Objective</h2>
+      <p>Encrypt and decrypt text using a Caesar cipher with an 8-bit key that is selected through bitwise controls.</p>
+    </section>
+
+    <section>
+      <h2>Algorithm</h2>
+      <ol>
+        <li>Convert the selected 8 bits into a decimal key.</li>
+        <li>Process each letter and shift it within the English alphabet.</li>
+        <li>Use the key for encryption or negate it for decryption.</li>
+        <li>Leave spaces and other non-letter characters unchanged.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Implementation</h2>
+      <pre><code>const decimalKey = 0b00000101;
+
+function shiftCharacter(character, key) {
+  const code = character.charCodeAt(0);
+
+  if (code &gt;= 65 &amp;&amp; code &lt;= 90) {
+    return String.fromCharCode(
+      (((code - 65 + key) % 26 + 26) % 26) + 65
+    );
+  }
+
+  if (code &gt;= 97 &amp;&amp; code &lt;= 122) {
+    return String.fromCharCode(
+      (((code - 97 + key) % 26 + 26) % 26) + 97
+    );
+  }
+
+  return character;
+}</code></pre>
+    </section>
+
+    <section>
+      <h2>Example</h2>
+      <p>With a key of 5, <code>Attack at dawn</code> becomes <code>Fyyfhp fy ifbs</code>.</p>
+    </section>
+
+    <section>
+      <h2>Interactive Demonstration</h2>
+
+      <form>
+        <p>
+          <label for="plaintext">Plaintext or ciphertext:</label>
+        </p>
+        <textarea id="plaintext" name="plaintext" rows="5" cols="60"></textarea>
+
+        <fieldset class="bit-controls">
+          <legend>Mode</legend>
+          <label>
+            <input type="radio" name="mode" value="encrypt" checked>
+            Encrypt
+          </label>
+          <label>
+            <input type="radio" name="mode" value="decrypt">
+            Decrypt
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>8-bit key</legend>
+          <label><input type="checkbox" name="bit" value="128">128</label>
+          <label><input type="checkbox" name="bit" value="64">64</label>
+          <label><input type="checkbox" name="bit" value="32">32</label>
+          <label><input type="checkbox" name="bit" value="16">16</label>
+          <label><input type="checkbox" name="bit" value="8">8</label>
+          <label><input type="checkbox" name="bit" value="4">4</label>
+          <label><input type="checkbox" name="bit" value="2">2</label>
+          <label><input type="checkbox" name="bit" value="1">1</label>
+        </fieldset>
+
+        <p>Decimal key: <output id="decimal-key">0</output></p>
+        <p>Binary key: <output id="binary-key">00000000</output></p>
+
+        <button type="submit">Process text</button>
+      </form>
+
+      <p><label for="cipher-output">Output:</label></p>
+      <textarea id="cipher-output" rows="5" cols="60" readonly></textarea>
+
+      <p>Round-trip check: <output id="round-trip">Enter text and process it to compare.</output></p>
+    </section>
+
+    <section>
+      <h2>Conclusion</h2>
+      <p>The demonstration uses an 8-bit key to control letter shifts while preserving punctuation and spacing.</p>
+    </section>
+  </main>
+  <script src="./lab1.js" defer></script>
+</body>
+</html>

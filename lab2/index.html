@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 2 - Rail Fence Cipher with Two Rows</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Breadcrumb">
+      <a href="../">Back to lab works</a>
+    </nav>
+
+    <h1>Lab 2: Rail Fence Cipher with Two Rows</h1>
+
+    <section>
+      <h2>Objective</h2>
+      <p>Encrypt and decrypt text using the classical Rail Fence cipher restricted to exactly two rows.</p>
+    </section>
+
+    <section>
+      <h2>Algorithm</h2>
+      <ol>
+        <li>Write alternating characters into the top and bottom rows.</li>
+        <li>Concatenate the top row and bottom row to encrypt.</li>
+        <li>Split the ciphertext according to row lengths to decrypt.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Implementation</h2>
+      <pre><code>function encrypt(text) {
+  let topRow = "";
+  let bottomRow = "";
+
+  for (let i = 0; i &lt; text.length; i++) {
+    if (i % 2 === 0) {
+      topRow += text[i];
+    } else {
+      bottomRow += text[i];
+    }
+  }
+
+  return topRow + bottomRow;
+}
+
+function decrypt(ciphertext) {
+  const topLength = Math.ceil(ciphertext.length / 2);
+  const topRow = ciphertext.slice(0, topLength);
+  const bottomRow = ciphertext.slice(topLength);
+  let result = "";
+
+  for (let i = 0; i &lt; topLength; i++) {
+    result += topRow[i];
+    if (i &lt; bottomRow.length) {
+      result += bottomRow[i];
+    }
+  }
+
+  return result;
+}</code></pre>
+    </section>
+
+    <section>
+      <h2>Example</h2>
+      <p><code>WEAREDISCOVERED</code> encrypts to <code>WAEICVRDERDSOEE</code> for the two-row Rail Fence pattern.</p>
+    </section>
+
+    <section>
+      <h2>Interactive Demonstration</h2>
+
+      <form>
+        <p>
+          <label for="rail-input">Text:</label>
+        </p>
+        <textarea id="rail-input" name="rail-input" rows="5" cols="60"></textarea>
+
+        <fieldset>
+          <legend>Action</legend>
+          <label>
+            <input type="radio" name="rail-action" value="encrypt" checked>
+            Encrypt
+          </label>
+          <label>
+            <input type="radio" name="rail-action" value="decrypt">
+            Decrypt
+          </label>
+        </fieldset>
+
+        <button type="submit">Process text</button>
+      </form>
+
+      <p><label for="rail-output">Output:</label></p>
+      <textarea id="rail-output" rows="5" cols="60" readonly></textarea>
+    </section>
+
+    <section>
+      <h2>Conclusion</h2>
+      <p>The two-row Rail Fence cipher rearranges characters by alternating row position.</p>
+    </section>
+  </main>
+  <script src="./lab2.js" defer></script>
+</body>
+</html>
